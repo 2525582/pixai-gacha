@@ -93,7 +93,7 @@ body[data-machine="scene"]{--accent:#1f8fdd;--accent2:#1473b8}
   background:radial-gradient(circle at 36% 30%,#ffffff,#e9e4da 70%,#d8d0c0);
   border:5px solid #241b33;
   box-shadow:0 5px 0 rgba(0,0,0,.3),inset 0 -6px 10px rgba(0,0,0,.12);
-  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;
 }
 .handle:active{cursor:grabbing}
 .handle-bar{

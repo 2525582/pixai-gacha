@@ -122,62 +122,38 @@ $("resultPanel").hidden = true;
 }
 
 function resetTurn(){
-turned = 0; tapSpin = 0; dropped = false;
+turned = 0; tapSpin = 0; dropped = false; spinning = false;
 handleEl.style.transform = "rotate(0deg)";
 progressFill.style.width = "0%";
-progressText.textContent = "白いダイヤルを指でグルッと回してね";
+progressText.textContent = "白いダイヤルをタップしてね";
 dropEl.hidden = true;
 dropEl.classList.remove("opening");
 hintEl.textContent = "";
 capsulesEl.classList.remove("jiggle");
 }
 
-function addTurn(deg){
-if (dropped) return;
-turned += Math.abs(deg);
-var shown = Math.min(turned, NEED_DEG);
-handleEl.style.transform = "rotate(" + turned + "deg)";
-progressFill.style.width = Math.round(shown / NEED_DEG * 100) + "%";
+/* tap the dial: it spins by itself, then a capsule drops */
+var spinning = false;
+function spinTap(){
+if (dropped || spinning) return;
+spinning = true;
 capsulesEl.classList.add("jiggle");
-if (turned >= NEED_DEG) {
-dropCapsule();
-} else if (turned > 40) {
-progressText.textContent = "いい感じ、そのまま回して… あと" + Math.ceil((NEED_DEG - turned) / 3.6) + "%";
+progressText.textContent = "まわってるよ…";
+var start = turned;
+var startTime = null;
+var DUR = 950;
+var SPIN = 720;
+function frame(ts){
+if (!startTime) startTime = ts;
+var p = Math.min((ts - startTime) / DUR, 1);
+var e = 1 - Math.pow(1 - p, 3);
+turned = start + (NEED_DEG - start) * e;
+handleEl.style.transform = "rotate(" + (start + SPIN * e) + "deg)";
+progressFill.style.width = Math.round(Math.min(turned, NEED_DEG) / NEED_DEG * 100) + "%";
+if (p < 1) { requestAnimationFrame(frame); }
+else { spinning = false; dropCapsule(); }
 }
-}
-
-function angleOf(e){
-var r = handleEl.getBoundingClientRect();
-var cx = r.left + r.width/2, cy = r.top + r.height/2;
-return Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI;
-}
-
-function onDown(e){
-if (dropped) return;
-dragging = true; lastAngle = angleOf(e);
-handleEl.setPointerCapture && e.pointerId!== undefined && handleEl.setPointerCapture(e.pointerId);
-e.preventDefault();
-}
-function onMove(e){
-if (!dragging || dropped) return;
-var a = angleOf(e);
-var d = a - lastAngle;
-if (d > 180) d -= 360;
-if (d < -180) d += 360;
-lastAngle = a;
-addTurn(d);
-e.preventDefault();
-}
-function onUp(){
-dragging = false; lastAngle = null;
-if (!dropped) capsulesEl.classList.remove("jiggle");
-}
-/* fallback: tapping the dial also turns it a bit (small screens) */
-function onTapFallback(){
-if (dropped || dragging) return;
-tapSpin += 45;
-addTurn(45);
-setTimeout(function(){ if(!dropped) capsulesEl.classList.remove("jiggle");}, 250);
+requestAnimationFrame(frame);
 }
 
 function dropCapsule(){
@@ -204,7 +180,7 @@ showResult(key, conf, picked);
 turned = 0; tapSpin = 0;
 handleEl.style.transform = "rotate(0deg)";
 progressFill.style.width = "0%";
-progressText.textContent = "白いダイヤルを指でグルッと回してね";
+progressText.textContent = "白いダイヤルをタップしてね";
 }, 380);
 }
 
@@ -291,11 +267,7 @@ loadHistory(); renderHistory();
 document.querySelectorAll(".tab").forEach(function(t){
 t.addEventListener("click", function(){ setMachine(t.getAttribute("data-machine"));});
 });
-handleEl.addEventListener("pointerdown", onDown);
-handleEl.addEventListener("pointermove", onMove);
-handleEl.addEventListener("pointerup", function(){ onUp();});
-handleEl.addEventListener("pointercancel", onUp);
-handleEl.addEventListener("click", onTapFallback);
+handleEl.addEventListener("click", spinTap);
 dropEl.addEventListener("click", openCapsule);
 $("againBtn").addEventListener("click", function(){
 $("resultPanel").hidden = true;
