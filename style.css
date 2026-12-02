@@ -61,7 +61,7 @@ body[data-machine="scene"]{--accent:#38c6d9;--accent2:#b3ecf5}
 .globe{
   position:relative;width:min(320px,82vw);aspect-ratio:1/1;margin:0 auto;
   border-radius:50%;
-  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.5),rgba(210,235,255,.14) 42%,rgba(160,200,235,.20) 78%,rgba(120,170,215,.30));
+  background:radial-gradient(circle at 34% 26%,#ffffff,#eaf6ff 42%,#d7ecfc 78%,#bcdcf7);
   border:5px solid #241b33;
   box-shadow:inset 0 -18px 30px rgba(90,140,190,.25),inset 0 10px 24px rgba(255,255,255,.35),0 6px 0 rgba(0,0,0,.25);
   overflow:hidden;
