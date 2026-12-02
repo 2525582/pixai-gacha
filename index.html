@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PixAIガチャガチャ | 手で回すお題ガチャ</title>
+<meta name="description" content="ハンドルを手でグルッと回して回す、PixAI生成のお題ガチャガチャ。テーマ・チャレンジ・シチュエーションの3台。">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="site-head">
+  <div class="head-line"></div>
+  <h1>PixAI<span>ガチャガチャ</span></h1>
+  <p class="head-sub">ハンドルを指でグルッと回して、カプセルを出そう</p>
+  <div class="head-line"></div>
+</header>
+
+<nav class="machine-tabs" id="machineTabs" aria-label="ガチャを選ぶ">
+  <button class="tab active" data-machine="theme">
+    <span class="tab-no">01</span>
+    <span class="tab-name">生成テーマ</span>
+    <span class="tab-desc">テーマのセットが出る</span>
+  </button>
+  <button class="tab" data-machine="challenge">
+    <span class="tab-no">02</span>
+    <span class="tab-name">チャレンジ</span>
+    <span class="tab-desc">縛りプレイのセット</span>
+  </button>
+  <button class="tab" data-machine="scene">
+    <span class="tab-no">03</span>
+    <span class="tab-name">シチュエーション</span>
+    <span class="tab-desc">映画の1場面みたいなセット</span>
+  </button>
+</nav>
+
+<main>
+  <section class="machine-wrap" id="machineWrap" data-machine="theme">
+    <div class="machine-title">
+      <span id="machineName">生成テーマガチャ</span>
+      <span class="machine-title-en" id="machineNameEn">THEME GACHA</span>
+    </div>
+
+    <div class="machine" id="machine">
+      <div class="globe-wrap">
+        <div class="globe">
+          <div class="capsules" id="capsules"></div>
+          <div class="globe-shine"></div>
+          <div class="globe-shine small"></div>
+        </div>
+        <div class="neck-band"></div>
+      </div>
+      <div class="machine-body">
+        <div class="dial-row">
+          <div class="dial-zone">
+            <div class="handle" id="handle" role="button" aria-label="ガチャのハンドル。ドラッグして回す">
+              <div class="handle-bar"></div>
+              <div class="handle-center"></div>
+            </div>
+            <p class="dial-label">まわす</p>
+          </div>
+          <div class="coin-slot" aria-hidden="true">
+            <div class="coin-hole"></div>
+            <p class="coin-label">COIN</p>
+            <p class="coin-free">お金は<br>かかりません</p>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">白いダイヤルを指でグルッと回してね</p>
+        </div>
+        <div class="outlet">
+          <div class="outlet-door">
+            <span class="outlet-label">とりだし口</span>
+            <div class="drop-capsule" id="dropCapsule" hidden>
+              <div class="cap-top"></div>
+              <div class="cap-band"></div>
+              <div class="cap-bottom"></div>
+              <div class="cap-dot"></div>
+            </div>
+            <p class="outlet-hint" id="outletHint"></p>
+          </div>
+        </div>
+      </div>
+      <div class="machine-base"></div>
+    </div>
+  </section>
+
+  <section class="result-panel" id="resultPanel" hidden>
+    <div class="result-head">
+      <span class="result-tag" id="resultTag">生成テーマ</span>
+      <h2 id="resultTitle">カプセルの中身</h2>
+    </div>
+    <dl class="result-list" id="resultList"></dl>
+    <div class="copy-box">
+      <p class="copy-label" id="copyLabel">PixAI用プロンプト（英語）</p>
+      <p class="copy-text" id="copyText"></p>
+      <button class="copy-btn" id="copyBtn">コピーする</button>
+      <span class="copy-done" id="copyDone" hidden>コピーしました</span>
+    </div>
+    <button class="again-btn" id="againBtn">もう1回 回す</button>
+  </section>
+
+  <section class="history-panel">
+    <div class="history-head">
+      <h2>これまで出たカプセル</h2>
+      <button class="clear-btn" id="clearHistoryBtn">履歴を消す</button>
+    </div>
+    <p class="history-empty" id="historyEmpty">まだ何も出ていません。ハンドルを回してみよう。</p>
+    <ul class="history-list" id="historyList"></ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>PixAIガチャガチャ / 作：ぱんだ</p>
+  <p class="foot-note">結果はこの端末の中だけに保存されます</p>
+</footer>
+
+<script src="script.js?v=1"></script>
+</body>
+</html>
