@@ -84,7 +84,7 @@ var dragging = false;
 var lastAngle = null;
 var tapSpin = 0; /* fallback accumulation from taps */
 var dropped = false; /* capsule is in the outlet, waiting to be opened */
-var history = [];
+var gachaHistory = [];
 
 var $ = function(id){ return document.getElementById(id);};
 var handleEl, capsulesEl, progressFill, progressText, dropEl, hintEl;
@@ -245,30 +245,30 @@ try { document.execCommand("copy");} catch(e){}
 document.body.removeChild(ta);
 }
 
-/* history */
+/* gachaHistory */
 function loadHistory(){
-try { history = JSON.parse(localStorage.getItem(SAVE_KEY) || "[]");}
-catch(e){ history = [];}
-if (!Array.isArray(history)) history = [];
+try { gachaHistory = JSON.parse(localStorage.getItem(SAVE_KEY) || "[]");}
+catch(e){ gachaHistory = [];}
+if (!Array.isArray(gachaHistory)) gachaHistory = [];
 }
 function saveHistory(key, conf, picked, copy){
 var now = new Date();
 var pad = function(n){ return (n<10?"0":"")+n;};
-history.unshift({
+gachaHistory.unshift({
 machine: key, name: conf.name,
 main: conf.buildMain(picked),
 copy: copy,
 time: now.getFullYear() + "/" + pad(now.getMonth()+1) + "/" + pad(now.getDate()) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes())
 });
-history = history.slice(0, 30);
-try { localStorage.setItem(SAVE_KEY, JSON.stringify(history));} catch(e){}
+gachaHistory = gachaHistory.slice(0, 30);
+try { localStorage.setItem(SAVE_KEY, JSON.stringify(gachaHistory));} catch(e){}
 renderHistory();
 }
 function renderHistory(){
 var ul = $("historyList");
 ul.innerHTML = "";
-$("historyEmpty").style.display = history.length? "none": "block";
-history.forEach(function(h){
+$("historyEmpty").style.display = gachaHistory.length? "none": "block";
+gachaHistory.forEach(function(h){
 var li = document.createElement("li");
 var meta = document.createElement("p"); meta.className = "history-meta";
 meta.textContent = h.name + " ・ " + h.time;
@@ -302,7 +302,7 @@ $("resultPanel").hidden = true;
 document.querySelector(".machine-wrap").scrollIntoView({behavior:"smooth"});
 });
 $("clearHistoryBtn").addEventListener("click", function(){
-history = [];
+gachaHistory = [];
 try { localStorage.removeItem(SAVE_KEY);} catch(e){}
 renderHistory();
 });
